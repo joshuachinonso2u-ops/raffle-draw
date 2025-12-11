@@ -1,0 +1,379 @@
+/* LIGHT MODE (default) */
+:root {
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --accent: #6444ec;
+  --text: #111;
+  --muted: #555;
+
+  --spin-bg: rgba(0,0,0,0.05);
+  --spin-inner-bg: rgba(0,0,0,0.04);
+  --wrap-bg: rgba(0,0,0,0.04);
+}
+
+/* DARK MODE */
+:root.dark {
+  --bg: #0f1724;
+  --card: #0b1220;
+  --accent: #6444ec;
+  --text: #e6eef8;
+  --muted: #9ca3af;
+
+  --spin-bg: rgba(255,255,255,0.03);
+  --spin-inner-bg: rgba(255,255,255,0.01);
+  --wrap-bg: rgba(255,255,255,0.03);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* nav */
+/* HERO HEADER (replaces navbar) */
+
+.hero-header {
+    width: 100%;
+    background: #ffffff;
+    padding: 10px 0;
+    border-bottom: 4px solid #0a1320;
+    display: flex;
+    justify-content: center;
+    
+}
+
+.hero-container {
+                /* make children side by side */
+    align-items: center;       /* vertically center them */
+    gap: 20px;                 /* space between items */
+    text-align: center;
+}
+
+.hero-logo {
+    width: 200px;
+    /* remove margin-bottom */
+}
+
+.hero-title {
+    font-size: 40px;
+    font-weight: 500;
+    color: #111;
+    margin: 0;                 /* remove default margins */
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.hero-subtitle {
+    font-size: 18px;
+    color: #444;
+    margin: 0;                 /* remove default margins */
+
+}
+
+
+/* nav end */
+
+
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, Segoe UI, Roboto, "Helvetica Neue", Arial;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 32px;
+}
+
+
+
+.wrap {
+  background: var(--wrap-bg);
+  width: 100%;
+  max-width: 1200px;        /* increased from 980px */
+  margin: 20px auto 0;
+  /* background: rgba(255, 255, 255, 0.03); */
+  padding: 40px;            /* increased padding */
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(2, 6, 23, 0.6);
+}
+
+
+
+h1 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  text-align: center;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+textarea {
+  flex: 1;
+  min-height: 90px;
+  background: transparent;
+  border: 1px dashed rgba(255, 255, 255, 0.06);
+  padding: 12px;
+  border-radius: 8px;
+  color: inherit;
+  resize: vertical;
+}
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+button {
+  background: var(--accent);
+  border: 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: #ffffff;
+  cursor: pointer;
+  font-weight: 700;
+}
+button.ghost {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.main {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+.viewer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.01)
+  );
+  border-radius: 10px;
+}
+.spin-badge {
+  width: 300px;      /* was 220px */
+  height: 300px;     /* was 220px */
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  /* background: conic-gradient(
+    from 180deg at 50% 50%,
+    rgba(255, 255, 255, 0.03),
+    rgba(255, 255, 255, 0.01)
+  ); */
+   background: conic-gradient(
+    from 180deg at 50% 50%,
+    var(--spin-bg),
+    var(--spin-inner-bg)
+  );
+  box-shadow: inset 0 6px 18px rgba(255, 255, 255, 0.02);
+}
+
+
+
+
+
+
+.name-display {
+  font-size: 38px;      /* was 28px */
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: 0.01em;
+  transform-origin: center;
+  display: inline-block;
+  padding: 18px 26px;   /* bigger padding */
+  border-radius: 999px;
+  /* background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.01)
+  ); */
+  background: linear-gradient(180deg, var(--spin-bg), var(--spin-inner-bg));
+}
+
+
+
+
+/* spinning visual effect applied when active */
+.spinning .name-display {
+  animation: spin-slow 1s linear infinite;
+}
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.info {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.sidebar {
+  width: 320px;
+  /* background: rgba(255, 255, 255, 0.02); */
+  background: var(--wrap-bg);
+  padding: 12px;
+  border-radius: 8px;
+}
+
+
+.names-list {
+  max-height: 300px;
+  overflow: auto;
+  padding: 8px;
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 6px;
+}
+.names-list li {
+  padding: 8px 10px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.01),
+    rgba(255, 255, 255, 0.01)
+  );
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.names-list li .rm {
+  background: transparent;
+  border: 0;
+  color: #6444ec;
+  cursor: pointer;
+}
+
+.winner {
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 8px;
+  background: linear-gradient(
+    90deg,
+    rgba(16, 185, 129, 0.08),
+    rgba(16, 185, 129, 0.03)
+  );
+  color: white;
+  font-weight: 800;
+  text-align: center;
+}
+
+footer {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 880px) {
+  .main {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+  }
+}
+
+
+/* confetii animation */
+
+@keyframes pop {
+  0% { transform: scale(0.5); opacity: 0; }
+  50% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+#winnerBox {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #6444ec;
+  text-align: center;
+  margin-top: 20px;
+  animation: pop 0.7s ease forwards;
+}
+
+/* light and dark toggle btn */
+.theme-btn {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  background: var(--accent);
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  z-index: 999;
+  font-weight: bold;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+}
+
+
+.winner-overlay {
+  display: none; /* hidden by default */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(6px);
+  background-color: rgba(0, 0, 0, 0.6); /* dark overlay */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  transition: opacity 0.3s ease;
+}
+
+
+.winner-overlay-name {
+  font-size: 3rem;
+  font-weight: 900;
+  color: #fff;
+  text-align: center;
+  padding: 30px 50px;
+  border-radius: 12px;
+  background: rgba(100, 68, 236, 0.9);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  animation: pop 0.7s ease forwards;
+}
+
+/* Light mode variant */
+:root:not(.dark) .winner-overlay {
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+:root:not(.dark) .winner-overlay-name {
+  color: #111;
+  background: rgba(100, 68, 236, 0.9);
+}
+
+.overlay-close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 2rem;
+  background: transparent;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+:root:not(.dark) .overlay-close-btn {
+  color: #111;
+}
