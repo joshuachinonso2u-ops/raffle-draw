@@ -47,6 +47,12 @@ function normalizeInput(text) {
     .filter(Boolean);
 }
 
+function pickRandomIndex() {
+  if (names.length === 0) return -1;
+  return Math.floor(Math.random() * names.length);
+}
+
+
 // Button actions
 loadBtn.onclick = () => {
   const parsed = normalizeInput(namesInput.value);
@@ -79,6 +85,7 @@ function pickRandom() {
 // Spinner
 function startSpin() {
   if (spinning || names.length === 0) return;
+
   spinning = true;
   winnerBox.style.display = "none";
   spinner.classList.add("spinning");
@@ -86,38 +93,49 @@ function startSpin() {
   let elapsed = 0;
   const duration = 3000 + Math.random() * 3500;
   let interval = 40;
+  let currentIndex = -1;
 
   function step() {
     if (!spinning) return;
-    nameEl.textContent = pickRandom() || "—";
+
+    // pick index instead of value
+    currentIndex = pickRandomIndex();
+    nameEl.textContent = names[currentIndex];
+
     const t = elapsed / duration;
     interval = 40 + Math.pow(t, 1.8) * 900;
     elapsed += interval;
+
     if (elapsed >= duration) {
       spinning = false;
       spinner.classList.remove("spinning");
-      showWinner(nameEl.textContent);
+      showWinnerByIndex(currentIndex);
       return;
     }
+
     _timeout = setTimeout(step, interval);
   }
+
   step();
 }
+
 
 function stopSpinEarly() {
   if (!spinning) return;
   spinning = false;
   clearTimeout(_timeout);
   spinner.classList.remove("spinning");
-  showWinner(nameEl.textContent);
+  showWinnerByIndex(names.indexOf(nameEl.textContent));
 }
+
 
 function autoPick() {
   if (names.length === 0) return;
-  const winner = pickRandom();
-  nameEl.textContent = winner;
-  showWinner(winner);
+  const idx = pickRandomIndex();
+  nameEl.textContent = names[idx];
+  showWinnerByIndex(idx);
 }
+
 
 // // Show winner & overlay
 // function showWinner(w) {
@@ -133,12 +151,13 @@ function autoPick() {
 // }
 
 
-  // Show winner & overlay
-function showWinner(w) {
+ 
+function showWinnerByIndex(idx) {
+  const w = names[idx];
+
   winnerBox.style.display = "block";
   winnerBox.textContent = w ? `🎉 Congratulations: ${w}! 🎉` : "No participants";
 
-  // Overlay version: split into two lines
   overlayName.innerHTML = w
     ? `<span>🎉 Congratulations 🎉</span><br><span style="font-size:1.5em; font-weight:800">${w}!</span>`
     : "No participants";
@@ -146,8 +165,16 @@ function showWinner(w) {
   overlay.style.display = "flex";
   overlay.style.opacity = 1;
 
-  celebrate(); // confetti
+  // REMOVE WINNER BY INDEX (100% accurate)
+  if (idx > -1) {
+    names.splice(idx, 1);
+    renderList();
+  }
+
+  celebrate();
 }
+
+
 
 // Confetti animation
 function celebrate() {
